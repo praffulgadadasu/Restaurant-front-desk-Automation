@@ -1,0 +1,29 @@
+diff --git a/node_modules/@elevenlabs/client/dist/BaseConversation.js b/node_modules/@elevenlabs/client/dist/BaseConversation.js
+index e34accf..8995a2e 100644
+--- a/node_modules/@elevenlabs/client/dist/BaseConversation.js
++++ b/node_modules/@elevenlabs/client/dist/BaseConversation.js
+@@ -239,8 +239,9 @@ export class BaseConversation {
+         }
+     }
+     handleErrorEvent(event) {
+-        const errorType = event.error_event.error_type;
+-        const message = event.error_event.message || event.error_event.reason || "Unknown error";
++        const errorEvent = event.error_event || {};
++        const errorType = errorEvent.error_type || "unknown";
++        const message = errorEvent.message || errorEvent.reason || event.message || "Unknown error";
+         if (errorType === "max_duration_exceeded") {
+             this.endSessionWithDetails({
+                 reason: "error",
+@@ -251,9 +252,9 @@ export class BaseConversation {
+         }
+         this.onError(`Server error: ${message}`, {
+             errorType,
+-            code: event.error_event.code,
+-            debugMessage: event.error_event.debug_message,
+-            details: event.error_event.details,
++            code: errorEvent.code,
++            debugMessage: errorEvent.debug_message,
++            details: errorEvent.details,
+         });
+     }
+     onMessage = async (parsedEvent) => {
